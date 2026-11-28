@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Будильник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="screen active" id="alarmsScreen">
+      <header class="topbar"><h1>Будильник</h1><button class="more" type="button" aria-label="Дополнительные действия">⋮</button></header>
+      <div class="alarms" id="alarms"></div>
+      <button class="add-button" id="addButton" type="button" aria-label="Добавить будильник">+</button>
+    </section>
+
+    <section class="screen" id="clockScreen">
+      <header class="topbar"><h1>Часы</h1><button class="more" type="button" aria-label="Дополнительные действия">⋮</button></header>
+      <div class="clock-center">
+        <div class="analog-clock" aria-hidden="true">
+          <span class="hand hour-hand"></span><span class="hand minute-hand"></span><span class="hand second-hand"></span><i></i>
+        </div>
+        <time id="clockTime">00:00:00</time>
+      </div>
+    </section>
+
+    <section class="screen" id="stopwatchScreen">
+      <header class="topbar"><h1>Секундомер</h1><button class="more" type="button" aria-label="Дополнительные действия">⋮</button></header>
+      <div class="stopwatch-center">
+        <div class="stopwatch-ring"><time id="stopwatchTime">00:00.00</time></div>
+        <div class="stopwatch-buttons">
+          <button class="round-button reset" id="resetButton" type="button" aria-label="Сбросить секундомер">↶</button>
+          <button class="round-button play" id="startButton" type="button" aria-label="Запустить секундомер">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="timerScreen">
+      <header class="topbar"><h1>Таймер</h1><button class="more" type="button" aria-label="Дополнительные действия">⋮</button></header>
+      <div class="timer-center">
+        <time class="timer-display" id="timerTime">00ч&nbsp;&nbsp;00м&nbsp;&nbsp;00с</time>
+        <div class="timer-presets">
+          <button type="button" data-minutes="20"><b>Совещание</b><span>00:20:00</span></button>
+          <button type="button" data-minutes="15"><b>Тренировка</b><span>00:15:00</span></button>
+          <button type="button" data-minutes="5"><b>Отдых</b><span>00:05:00</span></button>
+          <button type="button" data-minutes="30"><b>Таймер</b><span>00:30:00</span></button>
+        </div>
+        <form class="timer-form" id="timerForm">
+          <label>Часы<input id="timerHours" type="number" min="0" max="99" value="0"></label>
+          <label>Минуты<input id="timerMinutes" type="number" min="0" max="59" value="20"></label>
+          <label>Секунды<input id="timerSeconds" type="number" min="0" max="59" value="0"></label>
+          <button class="timer-set" type="submit">Установить</button>
+        </form>
+        <button class="round-button play timer-play" id="timerStartButton" type="button" aria-label="Запустить таймер">▶</button>
+      </div>
+    </section>
+
+    <section class="screen add-screen" id="addScreen">
+      <header class="add-topbar">
+        <button id="cancelAdd" type="button" aria-label="Отменить">×</button>
+        <h1>Добавить<br>будильник</h1>
+        <button class="save" id="saveAdd" type="button" aria-label="Сохранить">✓</button>
+      </header>
+      <form id="alarmForm">
+        <div class="time-picker">
+          <label><span>Часы</span><input id="hourInput" type="number" min="0" max="23" value="00" inputmode="numeric"></label>
+          <b>:</b>
+          <label><span>Минуты</span><input id="minuteInput" type="number" min="0" max="59" value="00" inputmode="numeric"></label>
+        </div>
+        <p>Выберите день недели</p>
+        <div class="weekdays" id="weekdays">
+          <button type="button" data-day="пн">пн</button><button type="button" data-day="вт">вт</button>
+          <button type="button" data-day="ср">ср</button><button type="button" data-day="чт">чт</button>
+          <button type="button" data-day="пт">пт</button><button type="button" data-day="сб">сб</button>
+          <button type="button" data-day="вс">вс</button>
+        </div>
+      </form>
+    </section>
+
+    <nav class="navigation" aria-label="Разделы">
+      <button class="active" data-screen="alarmsScreen" type="button">Будильник</button>
+      <button data-screen="clockScreen" type="button">Часы</button>
+      <button data-screen="timerScreen" type="button">Таймер</button>
+      <button data-screen="stopwatchScreen" type="button">Секундо...</button>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
